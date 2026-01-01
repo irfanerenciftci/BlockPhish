@@ -1,0 +1,31 @@
+{
+    "manifest_version": 3,
+    "name": "BlockPhish",
+    "version": "1.0",
+    "description": "Ziyaret edilen sitelerin phishing olup olmadığını analiz eder.",
+    "permissions": ["notifications", "scripting", "tabs", "activeTab"],
+    "host_permissions": ["<all_urls>"],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "content_scripts": [
+      {
+        "matches": ["<all_urls>"],
+        "js": ["predict.js", "content.js"]
+      }
+    ],
+    "web_accessible_resources": [
+      {
+        "resources": ["rf_model.json", "lr_model.json"],
+        "matches": ["<all_urls>"]
+      }
+    ],
+    "action": {
+      "default_popup": "popup.html",
+      "default_icon": {
+        "16": "icon.png"
+        
+      }
+    }
+  }
+  
